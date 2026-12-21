@@ -1,54 +1,62 @@
-# 🎓 AI and Omics Research Internship 2025  
-**Repository:** captainbioinfo/AI_and_Omics_Research_Internship_2025  
-**Contents:** Assignment scripts, raw data, results, and notes from the AI & Omics Research Internship 2025. :contentReference[oaicite:0]{index=0}
+# R for omics: internship exercises (2025)
+
+![status](https://img.shields.io/badge/status-training%20exercises-lightgrey)
+![R](https://img.shields.io/badge/R-Bioconductor-276DC3?logo=r)
+![data](https://img.shields.io/badge/GEO-GSE156451-lightgrey)
+
+These are assignment scripts, notes, data and results from the AI and Omics Research Internship 2025 course: R basics, project organisation, interpreting differential-expression results, and a full expression-analysis exercise (QC → normalisation → filtering → DE → plots) on a public colorectal cancer dataset (GEO GSE156451). This is coursework. It is kept as a learning record and is not a reusable pipeline.
+
+Course material: https://github.com/AI-Biotechnology-Bioinformatics/AI_and_Omics_Research_Internship_2025 · lecture recording linked in `Class_notes.Rmd`.
 
 ---
 
-## 📌 Overview
+## 1. Contents by assignment
 
-This repository contains the work, scripts, and supporting data from the **AI and Omics Research Internship 2025**. It includes analysis scripts, code for classification tasks, raw input data, and intermediate results produced during the internship.
+| File | Assignment | Topic (from the script header) |
+|---|---|---|
+| `class_Ib.R` | Module I-b | working directory, RStudio project, folder structure |
+| `CLass Ic.R` | Module I-c | control flow practice (`if`, `if…else`) on clinical values |
+| `Class_2.R` | Assignment 2 | classifying DEGs by log2FC and padj (`Raw_data/DEGs_Data_1.csv`, `DEGs_Data_2.csv`) |
+| `class_3B.R` | Assignment 3B | QC before/after normalisation, outlier arrays (arrayQualityMetrics), low-intensity filtering, group labels; uses GSE156451 (GEOquery + raw counts, DESeq2 VST) |
+| `Class_3C.R` | Assignment 3C | probe → gene mapping (AnnotationDbi), duplicates, limma DE, volcano plot, top-25 heatmap |
+| `Class_notes.Rmd` | notes | R basics, project setup, importing data |
 
 ---
 
-## 📂 Repository Structure
+## 2. Repository structure
+
 ```
 AI_and_Omics_Research_Internship_2025/
-├── Raw_data/ # Original input files and datasets
-├── Results/ # Output files, processed results, and models
-├── Class_Ic.R # R script for class Ic analysis
-├── Class_2.R # R script for class 2 analysis
-├── Class_3C.R # R script for class 3C analysis
-├── class_3B.R # R script for class 3B analysis
-├── class_Ib.R # R script for class Ib analysis
-├── Class_notes.Rmd # Notes and documentation in R Markdown
-├── README.md # This file (project overview)
-└── … other resources …
+├── class_Ib.R  CLass Ic.R  Class_2.R  class_3B.R  Class_3C.R  Class_notes.Rmd
+├── Raw_data/   GSE156451_raw_counts_GRCh38.p13_NCBI.tsv, Human.GRCh38.p13.annot.tsv,
+│               DEGs_Data_1.csv, DEGs_Data_2.csv, Metadata.csv, patient_info.csv
+└── Results/    PCA, sample-distance heatmap, box / density / MA / mean-SD plots (PNG, PDF, SVG),
+                arrayQualityMetrics report (index.html + css/js)
 ```
 
 ---
 
-## 🧠 Purpose of Each Folder
+## 3. Requirements and usage
 
-### 📁 `Raw_data/`
-Contains:
-- Original datasets used for analysis  
-- Unmodified experimental data
-- Inputs to R scripts
-
-📝 **Note:** Do not edit the contents here unless generating new raw data.
-
-### 📁 `Results/`
-Contains:
-- Output files from scripts  
-- Plots, tables, and summarized analysis results  
-- Final models used in reporting
-
-### 📄 Script Files (`*.R`)
-Each `*.R` file is a standalone script performing specific analysis tasks:
-- `Class_Ic.R` → Class Ic data processing & modeling
-- `Class_2.R` → Class 2 analyses
-- `Class_3C.R`, `class_3B.R`, `class_Ib.R` → Other classification analyses
-- `Class_notes.Rmd` → Detailed notebook with commentary and visualizations
+R with GEOquery, DESeq2, arrayQualityMetrics, limma, AnnotationDbi, ggplot2, pheatmap. `[TODO: R and package versions]`
+Open the project in RStudio, set the working directory to the repository root and run each script line by line. Some scripts contain Windows paths from the course machine (`C:/Users/...`); change them first.
 
 ---
 
+## 4. Notes and limitations
+
+- **Assay mismatch:** GSE156451 is RNA-seq, while Assignments 3B/3C were written for microarrays (arrayQualityMetrics, probe IDs). `class_3B.R` adapts them with DESeq2 VST on counts. `Class_3C.R`'s probe-mapping steps do not apply to this dataset as written. `[Verify which data 3C was run on]`
+- `Raw_data/Metadata.csv` and `patient_info.csv` are small practice tables for the R-basics module (toy records: name/height/age; patient ID/age/diagnosis/BMI) for the R-basics module, not GSE156451 sample metadata.
+- Outputs have short names (`hm`, `ma`, `msd`, `out box`). Their meaning is given in the scripts.
+
+---
+
+## 5. Credits and license
+
+Course: AI and Omics Research Internship 2025 (AI-Biotechnology-Bioinformatics). Exercises © the course organisers. Solutions by Farha Tarique.
+Data: GEO GSE156451 (Li et al. 2021, *Nat Commun* 12:6407 `[Verify]`).
+License: `[TODO: check whether the course allows redistribution of the assignment text; add a LICENSE for your own code]`
+
+---
+
+*The previous version of this README is preserved verbatim in [`docs/README_previous.md`](docs/README_previous.md). It names the repository owner as `captainbioinfo` and contains a stray `:contentReference[oaicite:0]{index=0}` tag, both copy-paste leftovers.*
